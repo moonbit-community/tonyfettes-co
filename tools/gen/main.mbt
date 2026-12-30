@@ -1,5 +1,5 @@
 ///|
-async fn main {
+fn main {
   // The repo root is the current working directory: read src/coroutine/*.S and write
   // src/coroutine/co_asm_bytes.c relative to it. Run this tool from the repository root.
   guard @env.current_dir() is Some(dir) else {
@@ -40,8 +40,15 @@ async fn main {
         #|
       ),
     )
-    let outfile = root.join("src").join("coroutine").join("co_asm_bytes.c")
-    @fs.write_file(outfile.0, emitter.to_string(), create_mode=CreateOrTruncate)
+    let outfile = root
+      .join(@path.Path("src"))
+      .join(@path.Path("coroutine"))
+      .join(@path.Path("co_asm_bytes.c"))
+    @fs.write_text(
+      outfile.0,
+      emitter.to_string(),
+      create_mode=CreateOrTruncate,
+    )
     println("co-gen: wrote \{outfile.0}")
   }
 }

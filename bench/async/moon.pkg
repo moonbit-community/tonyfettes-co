@@ -1,6 +1,6 @@
 import {
-  "moonbitlang/async" @mb_async,
-  "moonbitlang/async/aqueue",
+  "moonbitlang/core/async" @mb_async,
+  "moonbitlang/core/async/aqueue",
   "moonbitlang/core/bench",
   "moonbitlang/core/env",
 }

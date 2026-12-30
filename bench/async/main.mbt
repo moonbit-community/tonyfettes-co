@@ -127,7 +127,7 @@ async fn bench_parked() -> Unit {
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()
   let scenario = if args.length() > 0 { args[args.length() - 1] } else { "" }
   match scenario {
